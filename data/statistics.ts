@@ -17,7 +17,7 @@ export type Metric = {
   unit?: TextValue;
   label: TextValue;
   note?: TextValue;
-  /** Illustration in public/icons/stats (512 x 512, transparent WebP). */
+  /** Icon in public/icons/stats (96 x 96 SVG). */
   icon?: string;
   publication: "published" | "placeholder" | "pending";
   source: string;
@@ -40,7 +40,7 @@ export const metrics: Metric[] = [
     prefix: { fa: "بیش از" },
     unit: { fa: "میلیون مترمربع" },
     label: { fa: "ساخت‌وساز و توسعه" },
-    icon: "/icons/stats/stat-construction.webp",
+    icon: "/icons/stats/stat-construction.svg",
     publication: "published",
     source: "BAM management, 1405 website update",
   },
@@ -51,7 +51,7 @@ export const metrics: Metric[] = [
     unit: { fa: "سال" },
     label: { fa: "فعالیت از تأسیس بام" },
     note: { fa: "تأسیس در سال ۲۰۰۴ میلادی" },
-    icon: "/icons/stats/stat-experience.webp",
+    icon: "/icons/stats/stat-experience.svg",
     publication: "published",
     source: "Completed years since the founding of BAM in 2004 (data/history.ts). Not the 1995 professional beginnings.",
   },
@@ -60,7 +60,7 @@ export const metrics: Metric[] = [
     // website archive is a selection, so its length is not this figure.
     id: "completed-projects",
     label: { fa: "پروژه‌های تکمیل‌شده" },
-    icon: "/icons/stats/stat-completed.webp",
+    icon: "/icons/stats/stat-completed.svg",
     publication: "placeholder",
     source: "To be supplied by BAM",
   },
@@ -76,7 +76,7 @@ export const metrics: Metric[] = [
     value: publishedAwards.length,
     label: { fa: "افتخارات ملی و بین‌المللی" },
     note: { fa: "۲۰۱۰ تا ۲۰۱۶ میلادی" },
-    icon: "/icons/stats/stat-honors.webp",
+    icon: "/icons/stats/stat-honors.svg",
     publication: "published",
     source: "Count of the published awards in data/awards.ts",
   },

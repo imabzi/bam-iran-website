@@ -55,7 +55,7 @@ function MetricItem({ metric, index, language, run, currentYear }: ItemProps) {
     <li className="metric" data-state={placeholder ? "placeholder" : undefined} style={{ "--i": index } as CSSProperties}>
       {metric.icon && (
         <span className="metric-icon">
-          <Image src={metric.icon} alt="" width={512} height={512} sizes="(max-width: 580px) 80px, (max-width: 900px) 96px, 112px" />
+          <Image src={metric.icon} alt="" width={96} height={96} unoptimized />
         </span>
       )}
       {/* Always present, so every number sits on the same line across the row. */}

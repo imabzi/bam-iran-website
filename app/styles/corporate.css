@@ -194,7 +194,7 @@
 .bam-numbers { padding-block: clamp(56px, 7vw, 112px); border-bottom: 1px solid var(--line); scroll-margin-top: var(--header-height); }
 .bam-numbers-head { margin-bottom: clamp(28px, 4vw, 56px); }
 .metric-grid {
-  --metric-icon: clamp(96px, 4rem + 3vw, 112px);
+  --metric-icon: clamp(88px, 3.5rem + 2.6vw, 100px);
   display: grid;
   grid-template-columns: repeat(var(--metric-columns, 4), minmax(0, 1fr));
   margin: 0;
@@ -768,7 +768,7 @@
 }
 @media (max-width: 900px) {
   /* Two by two: a vertical rule between the pair, a horizontal one between the rows. */
-  .metric-grid { --metric-icon: clamp(80px, 3.5rem + 4vw, 96px); }
+  .metric-grid { --metric-icon: clamp(76px, 3.5rem + 3vw, 88px); }
   .metric-grid, .metric-grid[data-count] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .metric + .metric { border-inline-start: 0; }
   .metric:nth-child(even) { border-inline-start: 1px solid var(--line); }
@@ -795,7 +795,7 @@
   .hero-logo.brand-mark { height: clamp(104px, 18vh, 150px); }
   .hero-statement { font-size: calc(clamp(24px, 7.4vw, 32px) * var(--title-scale)); }
   .hero-support { font-size: var(--fs-body); }
-  .metric-grid { --metric-icon: clamp(68px, 19vw, 80px); }
+  .metric-grid { --metric-icon: clamp(64px, 18vw, 72px); }
   .metric { padding: 28px 8px 18px; }
   .metric-icon { margin-bottom: 14px; }
   .metric-value { font-size: calc(clamp(38px, 11vw, 48px) * var(--title-scale)); }
