@@ -64,3 +64,21 @@ export function PageIntro({ kicker, title, children }: { kicker?: ReactNode; tit
     </section>
   );
 }
+
+/** A breadcrumb trail. The last item is the current page and is not a link. */
+export function Breadcrumbs({ items, label }: { items: Array<{ href?: string; label: ReactNode }>; label: string }) {
+  return (
+    <nav className="breadcrumbs" aria-label={label}>
+      <ol>
+        {items.map((item, index) => {
+          const last = index === items.length - 1;
+          return (
+            <li key={index}>
+              {item.href && !last ? <Link href={item.href}>{item.label}</Link> : <span aria-current={last ? "page" : undefined}>{item.label}</span>}
+            </li>
+          );
+        })}
+      </ol>
+    </nav>
+  );
+}

@@ -19,12 +19,14 @@ import { EngineeringExcellence } from "../corporate/Engineering";
 import { HistoryTimeline } from "../history/HistoryTimeline";
 import { BamActivities } from "../home/BamActivities";
 import { milestoneKindLabels, milestones } from "@/data/history";
+import { AboutIndex } from "./CorporatePages";
 
 export function AboutPage() {
   const { language, t } = useLanguage();
   useDocumentTitle(`${t.aboutTitle} — ${t.brand}`);
   const heading = resolveText(company.aboutHeading, language);
-  const paragraphs = company.about.map((paragraph) => resolveText(paragraph, language)).filter((paragraph) => paragraph !== undefined);
+  // The overview opens with the first paragraph; the full text is the گروه بام page.
+  const paragraphs = company.about.slice(0, 1).map((paragraph) => resolveText(paragraph, language)).filter((paragraph) => paragraph !== undefined);
   const fallback = paragraphs.some((paragraph) => paragraph.lang !== language);
   const project = getProjectByCode(aboutImage.projectCode);
 
@@ -56,9 +58,13 @@ export function AboutPage() {
             ))}
             {fallback && <p className="fallback-note" lang={language}>{t.originalInPersian}</p>}
             <div className="prose-actions">
-              <TextLink href="/contact">{t.navContact}</TextLink>
+              <TextLink href="/about/company">{t.readMore}</TextLink>
             </div>
           </div>
+        </section>
+        <section className="container about-sections" aria-labelledby="about-sections-title">
+          <h2 id="about-sections-title" className="kicker about-sections-title">{t.aboutSections}</h2>
+          <AboutIndex variant="grid" />
         </section>
         <HistoryTimeline variant="full" />
         <BamActivities />
@@ -171,6 +177,31 @@ export function ContactPage() {
               <InstagramIcon />
               <span>{t.instagram}</span>
             </a>
+          </div>
+          <div className="contact-block">
+            <h2 className="contact-heading">{t.officeDaliri}</h2>
+            <dl className="contact-list">
+              <div>
+                <dt>{t.address}</dt>
+                <dd>
+                  <span lang={language === "fa" ? undefined : "fa"} dir={language === "en" ? "rtl" : undefined}>
+                    {resolveText(contact.daliriOffice.address, language)?.text ?? contact.daliriOffice.address.fa}
+                  </span>
+                </dd>
+              </div>
+              <div>
+                <dt>{t.phone}</dt>
+                <dd>
+                  {contact.daliriOffice.phones.map((phone) => (
+                    <a key={phone} href={telHref(phone)}><Ltr>{phone}</Ltr></a>
+                  ))}
+                </dd>
+              </div>
+              <div>
+                <dt>{t.email}</dt>
+                <dd><a href={`mailto:${contact.daliriOffice.email}`}><Ltr>{contact.daliriOffice.email}</Ltr></a></dd>
+              </div>
+            </dl>
           </div>
         </section>
       </main>

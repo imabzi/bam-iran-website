@@ -53,6 +53,13 @@ export const contact = {
     phones: ["021-22685171", "021-22685191"],
     email: "sales@bamgroup.ir",
   },
+  // The third group on the official contact page (verified December 2026).
+  // Persian only: the English contact page does not list it.
+  daliriOffice: {
+    address: { fa: "تهران، بلوار اندرزگو، خیابان وطن پور شمالی ،پلاک 5، طبقه 8" } satisfies TextValue,
+    phones: ["021-22395087", "021-22395083"],
+    email: "farzad.daliri@yahoo.com",
+  },
   // "Sat - Wed: 8:00 - 17:00" in the official header. Formatted per language in lib/i18n.ts.
   workingHours: { days: "sat-wed", from: "08:00", to: "17:00" },
   // The only social link on the official site with a real destination.

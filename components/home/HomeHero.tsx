@@ -4,11 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import { heroVideo } from "@/data/home";
 import { resolveText } from "@/lib/i18n";
 import { useLanguage, usePrefersReducedMotion } from "@/lib/usePreferences";
-import { BrandMark } from "../BrandMark";
 
 /**
- * The homepage hero: BAM's own construction film, full screen, with the
- * official logo and a short statement.
+ * The homepage hero: BAM's own construction film, full screen, with a short
+ * statement centred over it. The logo stays in the header, not in the hero.
  *
  * - The video is always muted, loops and plays inline. Playback starts from
  *   script, so a visitor who prefers reduced motion sees only the poster (a
@@ -96,9 +95,6 @@ export function HomeHero() {
       <div className="hero-shade" aria-hidden="true" />
 
       <div className="hero-center">
-        <div className="hero-plaque">
-          <BrandMark className="hero-logo" alt={t.companyName} priority sizes="(max-width: 767px) 34vw, (max-width: 1920px) 220px, 300px" />
-        </div>
         {statement && (
           <p className="hero-statement" lang={statement.lang !== language ? statement.lang : undefined}>
             {statement.text}

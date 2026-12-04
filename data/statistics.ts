@@ -56,13 +56,14 @@ export const metrics: Metric[] = [
     source: "Completed years since the founding of BAM in 2004 (data/history.ts). Not the 1995 professional beginnings.",
   },
   {
-    // Awaiting BAM's official company-wide completed-project count. The
-    // website archive is a selection, so its length is not this figure.
+    // BAM's approved company-wide figure. Not derived from the archive, which
+    // is a selection of the portfolio: change the value here when BAM updates it.
     id: "completed-projects",
+    value: 60,
     label: { fa: "پروژه‌های تکمیل‌شده" },
     icon: "/icons/stats/stat-completed.svg",
-    publication: "placeholder",
-    source: "To be supplied by BAM",
+    publication: "published",
+    source: "BAM management, approved figure (December 2026 website update)",
   },
   {
     // Awaiting BAM's official total of delivered units.

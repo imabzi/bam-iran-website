@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { architects } from "@/data/architects";
+import { corporatePageIds } from "@/data/corporatePages";
 import { publishedEvents } from "@/data/events";
 import { articles } from "@/data/journal";
 import { projects } from "@/data/projects";
@@ -15,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/events",
     "/journal",
     "/about",
+    ...corporatePageIds.map((id) => `/about/${id}`),
     "/team",
     "/awards",
     "/contact",

@@ -5,7 +5,8 @@ import type { TextValue } from "@/lib/i18n";
 // also appears, in Persian and with its Solar Hijri year, in the awards
 // paragraph of BAM's official About page (data/company.ts): `officialFa` and
 // `solarYear` quote that page verbatim. Do not add descriptions, institutions
-// or places that have not been supplied.
+// or places that have not been supplied; the two 1395 descriptions come from
+// the official Awards page.
 //
 // Images: no award photography has been supplied yet, so each award shows an
 // icon from components/awards/AwardIcon.tsx. Add `image` (the trophy or
@@ -40,6 +41,10 @@ export type Award = {
 };
 
 const magazine = "BAMX Horizon magazine; bamgroup.ir/گروه-بام/ (Solar Hijri year and Persian name)";
+
+// The 1395 summit, from the official Awards page (bamgroup.ir/جوایز/, migrated
+// December 2026): the only award the official site describes in detail.
+const summit1395 = "سومین اجلاس مشترک توسعه کیفیت حمل و نقل، ساختمان، راه و شهرسازی با رویکرد افزایش بهره وری در حوزه تعاون و بخش خصوصی، 22 آذر ماه 95 در مرکز همایش های بین المللی سازمان صدا و سیمای جمهوری اسلامی ایران برگزار گردید.";
 
 export const awards: Award[] = [
   {
@@ -130,6 +135,7 @@ export const awards: Award[] = [
     sourceTitle: "Grand Prize for Excellence in Architectural Design, Innovation, and Execution",
     title: { fa: "جایزه برتری در طراحی معماری، نوآوری و اجرا", en: "Grand Prize for Excellence in Architectural Design, Innovation, and Execution" },
     officialFa: "نشان عالی نوآوری در طراحی، معماری و اجرای پروژه های ساختمانی",
+    description: { fa: `${summit1395} در این اجلاس، جناب آقای دکتر کاوسی، مدیر عامل گروه توسعه مهندسی بام، نشان عالی نوآوری در طراحی، معماری و اجرا پروژه های ساختمانی را دریافت نمودند.` },
     icon: "innovation",
     featured: true,
     publication: "published",
@@ -142,6 +148,7 @@ export const awards: Award[] = [
     sourceTitle: "Special Distinction — Elite Master Contractor in the Construction Industry",
     title: { fa: "نشان ویژه پیمانکار برتر صنعت ساختمان", en: "Special Distinction — Elite Master Contractor in the Construction Industry" },
     officialFa: "نشان برگزیده ویژه ابر پیمانکار تخصصی در صنعت ساختمان و انبوه سازی",
+    description: { fa: `${summit1395} شرکت توسعه مهندسی بام در این اجلاس نشان ویژه ابر پیمانکار تخصصی در صنعت ساختمان و انبوه سازی را دریافت نمود.` },
     icon: "medal",
     publication: "published",
     source: magazine,

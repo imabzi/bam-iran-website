@@ -91,12 +91,11 @@
 .contact-link:hover { border-color: var(--accent); color: var(--accent-text); }
 .contact-link:focus-visible { outline-offset: 2px; }
 
-/* Global toolbar: fixed bottom-right in every language (physical, not mirrored). */
-/* 12px from the edge keeps the 44px buttons inside the page gutter on desktop,
-   clear of the content column and its edge controls. */
+/* Global toolbar: fixed bottom-left in every language. `left` is a physical
+   property, so switching between RTL and LTR never mirrors it. */
 .floating-contact {
   position: fixed;
-  right: max(12px, env(safe-area-inset-right));
+  left: max(24px, env(safe-area-inset-left));
   bottom: max(24px, env(safe-area-inset-bottom));
   z-index: 40;
 }
@@ -122,7 +121,7 @@
   background: color-mix(in srgb, var(--bg) 88%, transparent);
 }
 @media (max-width: 767.98px) {
-  .floating-contact { right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); }
+  .floating-contact { left: max(14px, env(safe-area-inset-left)); bottom: max(16px, env(safe-area-inset-bottom)); }
   .contact-links-floating { gap: 6px; }
   .contact-links-floating .contact-link { width: 44px; height: 44px; }
 }
@@ -213,9 +212,10 @@
 
 /* ---------- Contact ---------- */
 
+/* Three offices, each its own block: central, sales, and Farzad Daliri's office. */
 .contact-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 48px var(--grid-gap);
   padding-top: clamp(16px, 2vw, 32px);
   padding-bottom: var(--section-space);

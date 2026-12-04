@@ -396,8 +396,8 @@
   margin-inline: auto;
   padding-inline: var(--gutter);
   /* Keep footer links clear of the fixed contact toolbar, which sits
-     bottom-right in every language: its 44px buttons, edge offset and a gap. */
-  padding-right: max(var(--gutter), calc(72px + env(safe-area-inset-right)));
+     bottom-left in every language: its 44px buttons, edge offset and a gap. */
+  padding-left: max(var(--gutter), calc(84px + env(safe-area-inset-left)));
 }
 .footer-inner {
   display: grid;

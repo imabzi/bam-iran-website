@@ -1,0 +1,247 @@
+/*
+  About: the overview's section index, the corporate pages (/about/<id>),
+  breadcrumbs, the About menu with its nine entries, and the mobile menu's
+  collapsible group. Theme tokens and logical properties only, so RTL and LTR
+  both hold, in light and dark.
+*/
+
+/* ---------- Breadcrumbs ---------- */
+
+.breadcrumbs { padding-top: clamp(20px, 2.4vw, 32px); }
+.breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 4px 0; margin: 0; padding: 0; list-style: none; font-size: calc(var(--fs-label) * var(--label-scale) + 1px); color: var(--text-3); }
+.breadcrumbs li { display: inline-flex; align-items: center; }
+.breadcrumbs li + li::before { content: "/"; margin-inline: 10px; color: var(--line-strong); }
+.breadcrumbs a { transition: color var(--duration-fast) ease; }
+.breadcrumbs a:hover { color: var(--accent-text); }
+.breadcrumbs [aria-current="page"] { color: var(--text-2); }
+
+/* ---------- Header: the About menu holds nine entries ---------- */
+
+.nav-menu { min-width: 236px; }
+
+/* ---------- Mobile menu: collapsible group ---------- */
+
+.mobile-nav-toggle {
+  width: 100%;
+  justify-content: space-between;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  padding: 0;
+  font-family: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.mobile-nav-chevron { width: 18px; height: 18px; transform: rotate(90deg); transition: transform var(--duration-fast) ease; color: var(--text-3); }
+.mobile-nav-group.open .mobile-nav-chevron { transform: rotate(-90deg); }
+.mobile-nav-sublist { margin: 0; padding: 6px 0 12px; list-style: none; border-bottom: 1px solid var(--line); }
+.mobile-nav-sublink {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline-start: 16px;
+  font-size: calc(17px * var(--title-scale));
+  color: var(--text-2);
+  transition: color var(--duration-fast) ease;
+}
+.mobile-nav-sublink:hover, .mobile-nav-sublink.active { color: var(--text); }
+.mobile-nav-sublink.active { box-shadow: inset 2px 0 0 var(--accent); }
+:root[dir="rtl"] .mobile-nav-sublink.active { box-shadow: inset -2px 0 0 var(--accent); }
+
+/* ---------- About overview: index of the eight sections ---------- */
+
+.about-sections { padding-bottom: var(--section-space-tight); }
+.about-sections-title { display: flex; margin: 0 0 20px; }
+.about-index-grid ol {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line-strong);
+}
+.about-index-grid li { border-bottom: 1px solid var(--line); }
+.about-index-grid li:not(:nth-child(4n + 1)) { border-inline-start: 1px solid var(--line); }
+.about-index-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  height: 100%;
+  min-height: 132px;
+  padding: 22px clamp(14px, 1.8vw, 26px) 24px;
+  transition: background-color var(--duration-fast) ease;
+}
+.about-index-number { font-size: calc(var(--fs-label) * var(--label-scale)); letter-spacing: calc(.12em * var(--tracking)); color: var(--accent-text); font-variant-numeric: tabular-nums; }
+.about-index-label { font-size: var(--fs-h3); line-height: 1.4; color: var(--text); transition: color var(--duration-fast) ease; }
+.about-index-card:hover { background: var(--bg-alt); }
+.about-index-card:hover .about-index-label { color: var(--accent-text); }
+
+/* ---------- Corporate pages ---------- */
+
+.corporate-intro { padding-top: clamp(20px, 2.6vw, 40px); }
+.corporate-layout {
+  display: grid;
+  grid-template-columns: minmax(200px, 3fr) minmax(0, 9fr);
+  gap: clamp(32px, 5vw, 96px);
+  align-items: start;
+  padding-top: clamp(8px, 1.4vw, 20px);
+  padding-bottom: var(--section-space);
+}
+.about-index { position: sticky; top: calc(var(--header-height) + 28px); }
+.about-index ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line-strong); }
+.about-index-link {
+  display: block;
+  padding: 11px 0 11px;
+  padding-inline-start: 14px;
+  border-bottom: 1px solid var(--line);
+  border-inline-start: 2px solid transparent;
+  font-size: calc(14px * var(--label-scale));
+  line-height: 1.5;
+  color: var(--text-2);
+  transition: color var(--duration-fast) ease, border-color var(--duration-fast) ease;
+}
+.about-index-link:hover { color: var(--text); }
+.about-index-link.active { color: var(--text); border-inline-start-color: var(--accent); }
+
+.corporate-body { min-width: 0; max-width: 860px; color: var(--text-2); font-size: var(--fs-body); line-height: 2; }
+.corporate-body p { margin: 0 0 1.1em; }
+.corporate-note { margin: 0 0 28px !important; padding: 12px 16px; border-inline-start: 2px solid var(--accent); background: var(--bg-alt); font-size: var(--fs-meta); line-height: 1.7; color: var(--text-2); }
+.corporate-lead { font-size: var(--fs-lead); line-height: 2; color: var(--text); }
+.corporate-prose p:last-child { margin-bottom: 0; }
+.corporate-heading { margin: 0 0 18px; font-size: calc(var(--fs-h2) * .72); font-weight: var(--weight-heading); line-height: 1.35; color: var(--text); }
+.corporate-subheading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: clamp(40px, 4.4vw, 64px) 0 18px;
+  font-size: calc(var(--fs-label) * var(--label-scale) + 1px);
+  font-weight: var(--weight-label);
+  letter-spacing: calc(.12em * var(--tracking));
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+.corporate-subheading::before { content: ""; width: 28px; height: 1px; background: var(--accent); }
+
+/* Numbered statements: values, engineering responsibilities. */
+.numbered-statements { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line-strong); }
+.numbered-statements li {
+  display: grid;
+  grid-template-columns: clamp(44px, 5vw, 72px) minmax(0, 1fr);
+  gap: 16px;
+  padding: clamp(18px, 2vw, 26px) 0;
+  border-bottom: 1px solid var(--line);
+}
+.statement-number { font-size: calc(var(--fs-label) * var(--label-scale) + 1px); line-height: 2.4; letter-spacing: calc(.1em * var(--tracking)); color: var(--accent-text); font-variant-numeric: tabular-nums; }
+.statement-text { margin: 0 !important; font-size: calc(clamp(17px, .95rem + .45vw, 23px) * var(--title-scale)); line-height: 1.85; color: var(--text); }
+.numbered-statements-compact .statement-text { font-size: var(--fs-lead); }
+
+/* Vision and mission: two distinct statements. */
+.vision-mission { display: grid; gap: 0; border-top: 1px solid var(--line-strong); }
+.vision-mission-part {
+  display: grid;
+  grid-template-columns: clamp(44px, 5vw, 72px) minmax(140px, 2fr) minmax(0, 7fr);
+  gap: 16px clamp(20px, 3vw, 48px);
+  padding: clamp(28px, 3.6vw, 52px) 0;
+  border-bottom: 1px solid var(--line);
+}
+.vision-mission-part .corporate-heading { margin: 0; font-size: var(--fs-h3); }
+.vision-mission-text { margin: 0 !important; font-size: calc(clamp(19px, 1rem + .7vw, 28px) * var(--title-scale)); line-height: 1.85; color: var(--text); }
+
+/* Engineering: the three departments. */
+.department-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line-strong);
+}
+.department-list li { display: grid; align-content: start; gap: 10px; padding: 20px clamp(14px, 1.6vw, 24px) 24px; color: var(--text); line-height: 1.7; }
+.department-list li:first-child { padding-inline-start: 0; }
+.department-list li + li { border-inline-start: 1px solid var(--line); }
+
+/* QHSE: the three key commitments. */
+.commitment-list { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line-strong); }
+.commitment-list li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: clamp(16px, 2.4vw, 32px); padding: clamp(18px, 2.2vw, 28px) 0; border-bottom: 1px solid var(--line); }
+.commitment-number { font-size: calc(clamp(30px, 1.2rem + 2vw, 52px) * var(--title-scale)); font-weight: var(--weight-title); line-height: 1; color: var(--accent-text); font-variant-numeric: tabular-nums; }
+.commitment-list p { margin: 0 !important; font-size: calc(clamp(18px, 1rem + .5vw, 24px) * var(--title-scale)); line-height: 1.7; color: var(--text); }
+
+/* Companies: one profile per company. */
+.company-profile + .company-profile { margin-top: var(--section-space-tight); padding-top: var(--section-space-tight); border-top: 1px solid var(--line-strong); }
+.approach-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(20px, 3vw, 40px); margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.approach-list li { position: relative; padding: 12px 0; padding-inline-start: 22px; border-bottom: 1px solid var(--line); color: var(--text); line-height: 1.8; }
+.approach-list li::before { content: ""; position: absolute; inset-inline-start: 0; top: 1.4em; width: 10px; height: 1px; background: var(--accent); }
+.company-contact { margin: clamp(32px, 3.6vw, 48px) 0 0; border-top: 1px solid var(--line-strong); }
+.company-contact > div { display: grid; grid-template-columns: minmax(90px, 1fr) minmax(0, 4fr); gap: 4px 24px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.company-contact dt { font-size: calc(var(--fs-label) * var(--label-scale)); letter-spacing: calc(.12em * var(--tracking)); text-transform: uppercase; color: var(--text-3); padding-top: 4px; }
+.company-contact dd { margin: 0; color: var(--text); }
+
+/* 100 quality principles: a numbered directory with search. */
+.principles-search {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 8px 20px;
+  margin: clamp(28px, 3vw, 40px) 0 8px;
+}
+.principles-search-label { grid-column: 1 / -1; font-size: calc(var(--fs-label) * var(--label-scale)); letter-spacing: calc(.12em * var(--tracking)); text-transform: uppercase; color: var(--text-3); }
+.principles-search-input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 2px;
+  border: 0;
+  border-bottom: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-body);
+  transition: border-color var(--duration-fast) ease;
+}
+.principles-search-input:focus { outline: none; border-bottom-color: var(--accent); }
+.principles-search-input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.principles-count { padding-bottom: 12px; font-size: var(--fs-meta); color: var(--text-3); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.principles-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line-strong); }
+.principles-list li {
+  display: grid;
+  grid-template-columns: clamp(40px, 4vw, 56px) minmax(0, 1fr);
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.principle-number { font-size: calc(var(--fs-label) * var(--label-scale) + 1px); line-height: 2.2; color: var(--accent-text); font-variant-numeric: tabular-nums; }
+.principle-text { margin: 0 !important; color: var(--text); line-height: 1.9; }
+
+/* ---------- Contact: three office blocks ---------- */
+
+@media (max-width: 1180px) {
+  .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1100px) {
+  .about-index-grid ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .about-index-grid li:not(:nth-child(4n + 1)) { border-inline-start: 0; }
+  .about-index-grid li:nth-child(even) { border-inline-start: 1px solid var(--line); }
+}
+@media (max-width: 900px) {
+  .corporate-layout { grid-template-columns: minmax(0, 1fr); }
+  /* The page first, then the other About pages. */
+  .about-index { position: static; order: 2; }
+  .corporate-body { order: 1; }
+  .vision-mission-part { grid-template-columns: clamp(36px, 8vw, 56px) minmax(0, 1fr); }
+  .vision-mission-part .vision-mission-text { grid-column: 1 / -1; }
+  .department-list { grid-template-columns: minmax(0, 1fr); }
+  .department-list li, .department-list li:first-child { padding-inline: 0; }
+  .department-list li + li { border-inline-start: 0; border-top: 1px solid var(--line); }
+  .contact-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 580px) {
+  .about-index-grid ol { grid-template-columns: minmax(0, 1fr); }
+  .about-index-grid li:nth-child(even) { border-inline-start: 0; }
+  .about-index-card { min-height: 0; flex-direction: row; align-items: baseline; gap: 16px; padding-inline: 0; }
+  .approach-list { grid-template-columns: minmax(0, 1fr); }
+  .company-contact > div { grid-template-columns: minmax(0, 1fr); }
+  .numbered-statements li { grid-template-columns: 36px minmax(0, 1fr); gap: 10px; }
+}

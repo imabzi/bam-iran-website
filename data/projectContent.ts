@@ -383,6 +383,40 @@ export const projectContent: Record<string, ProjectContent> = {
       fa: "کلینیک شبانه‌روزی طهرانی که گروه بام آن را طراحی و اجرا کرده است. این کلینیک بخش‌های رادیولوژی، آزمایشگاه، بهداشت مادر و کودک، مراقبت‌های دوران بارداری، اورژانس و دندان‌پزشکی دارد.",
     },
   },
+  // Added from BAM's official project pages (bamgroup.ir), December 2026.
+  // Persian only, like the source; LEGACY_MIGRATION_AUDIT.md records each one.
+  H08: {
+    description: {
+      fa: "مجموعه‌ای درمانی با حدود ۸٬۰۰۰ مترمربع فضای درمانی در ۱۳ طبقه. هشت اتاق عمل جراحی چشم در طبقات اول و دوم و دو اتاق عمل درمان ناباروری (IVF) دارد. سه طبقه به کلینیک‌های تخصصی و فوق‌تخصصی و مطب پزشکان اختصاص دارد و یک طبقه به کلینیک چشم‌پزشکی و اپتومتری؛ داروخانه، آزمایشگاه و فروشگاه عینک در طبقه همکف و سونوگرافی و رادیولوژی در طبقه منفی یک قرار دارند.",
+    },
+    facts: { floors: 13 },
+  },
+  I01: {
+    // Named "311 Boulevard" on the official site.
+    description: {
+      fa: "پروژه‌ای هتلی با نام 311 Boulevard در منطقه Jumeirah Village Circle (JVC) دبی، در ۱۵ طبقه، با ۳۹۹ واحد اقامتی از استودیو تا سه‌خوابه و ۳ واحد تجاری.",
+    },
+    location: { city: { fa: "دبی" }, district: { fa: "جمیرا ویلج سرکل (JVC)" }, country: { fa: "امارات متحده عربی" } },
+    facts: { floors: 15, siteArea: 5625.09, builtUpArea: 65625, units: 399, use: { fa: "هتلی و تجاری" } },
+  },
+  I02: {
+    // Named "77 Boulevard" on the official site.
+    description: {
+      fa: "مجتمعی مسکونی با نام 77 Boulevard در منطقه Jumeirah Village Circle (JVC) دبی، با واحدهای استودیو، یک‌خوابه و دوخوابه. این پروژه را شرکت BAMX Properties توسعه داده و طراحی آن از فرزاد دلیری و دکوراسیون داخلی آن از مجموعه ایتالیایی Belmore-Molon Milano است. استخر، باشگاه سلامت، سالن یوگا و فضای سبز پشت‌بام از امکانات آن است.",
+    },
+    location: { city: { fa: "دبی" }, district: { fa: "جمیرا ویلج سرکل (JVC)" }, country: { fa: "امارات متحده عربی" } },
+    facts: { use: { fa: "مسکونی" }, architect: daliri, developer: { fa: "BAMX Properties" } },
+  },
+  I04: {
+    // The official site names it «بام‌لند تاجیکستان»; the renders name it
+    // Mall of Tajikistan. Its status there (July 2025) is "under construction":
+    // see LEGACY_MIGRATION_AUDIT.md before changing the status here.
+    description: {
+      fa: "مجموعه‌ای تجاری و تفریحی در دوشنبه، تاجیکستان، با نام «بام‌لند تاجیکستان»، به طراحی فرزاد دلیری و اجرای شرکت توسعه مهندسی بام. این مجموعه ۷ طبقه دارد که ۶ طبقه آن تجاری است، با ۲۱٬۵۰۰ مترمربع واحد تجاری، ۴ سالن سینما و همایش در طبقه چهارم، فودکورت بزرگ، فضای باز و سالن بازی کودکان.",
+    },
+    location: { city: { fa: "دوشنبه" }, country: { fa: "تاجیکستان" } },
+    facts: { floors: 7, use: { fa: "تجاری و تفریحی" }, architect: daliri, builder: { fa: "شرکت توسعه مهندسی بام" } },
+  },
   I05: {
     description: {
       en: "The conversion of a hotel into a luxury residential building in Vienna, by AED, a company of the BAM group registered in Austria.",

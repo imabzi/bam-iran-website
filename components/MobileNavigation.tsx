@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
-import { isActivePath, siteNavigation } from "@/lib/navigation";
+import { useEffect, useId, useRef, useState } from "react";
+import { isActivePath, isNavGroup, mobileNavigation, type NavGroup } from "@/lib/navigation";
 import { useLanguage } from "@/lib/usePreferences";
-import { CloseIcon } from "./Icons";
+import { ChevronIcon, CloseIcon } from "./Icons";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { ThemeSwitcher } from "./ThemeSwitcher";
 
@@ -70,7 +70,8 @@ export function MobileNavigation({ open, onClose }: { open: boolean; onClose: ()
         </div>
         <nav aria-label={t.primaryNavigation}>
           <ul className="mobile-nav-list">
-            {siteNavigation.map((item) => {
+            {mobileNavigation.map((item) => {
+              if (isNavGroup(item)) return <MobileNavGroup key={item.href} group={item} pathname={pathname} onNavigate={onClose} />;
               const active = isActivePath(pathname, item.href);
               return (
                 <li key={item.href}>
@@ -99,5 +100,50 @@ export function MobileNavigation({ open, onClose }: { open: boolean; onClose: ()
         </div>
       </div>
     </div>
+  );
+}
+
+// A collapsible group (About and its pages): a button opens the nested list,
+// so every page stays reachable by touch and keyboard without hover. It starts
+// open on any page of the group.
+function MobileNavGroup({ group, pathname, onNavigate }: { group: NavGroup; pathname: string; onNavigate: () => void }) {
+  const { t } = useLanguage();
+  const listId = useId();
+  const inGroup = group.children.some((child) => isActivePath(pathname, child.href));
+  const [open, setOpen] = useState(inGroup);
+  useEffect(() => {
+    if (inGroup) setOpen(true);
+  }, [inGroup]);
+
+  return (
+    <li className={open ? "mobile-nav-group open" : "mobile-nav-group"}>
+      <button
+        type="button"
+        className={inGroup ? "mobile-nav-link mobile-nav-toggle active" : "mobile-nav-link mobile-nav-toggle"}
+        aria-expanded={open}
+        aria-controls={listId}
+        onClick={() => setOpen((current) => !current)}
+      >
+        <span>{group.label(t)}</span>
+        <ChevronIcon className="icon mobile-nav-chevron" />
+      </button>
+      <ul id={listId} className="mobile-nav-sublist" hidden={!open}>
+        {group.children.map((child) => {
+          const active = isActivePath(pathname, child.href);
+          return (
+            <li key={child.href}>
+              <Link
+                href={child.href}
+                className={active ? "mobile-nav-sublink active" : "mobile-nav-sublink"}
+                aria-current={active ? "page" : undefined}
+                onClick={onNavigate}
+              >
+                {child.label(t)}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </li>
   );
 }

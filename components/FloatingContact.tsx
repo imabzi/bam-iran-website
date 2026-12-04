@@ -7,7 +7,7 @@ import { ContactLinks } from "./ContactLinks";
 
 /**
  * BAM's global contact toolbar: Instagram, LinkedIn and Phone stacked
- * vertically, fixed to the bottom-right corner in every language. Mounted once
+ * vertically, fixed to the bottom-left corner in every language. Mounted once
  * in the root layout, so it stays across navigation and is visible on every
  * public page, the footer included (the footer's bottom bar keeps clear of it).
  *
