@@ -1,62 +1,29 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { publishedMetrics, statisticsIntro, type Metric, type MetricIcon } from "@/data/statistics";
+import Image from "next/image";
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
+import { buildYear, displayedMetrics, statisticsIntro, type Metric } from "@/data/statistics";
 import { formatNumber, resolveText, type Language } from "@/lib/i18n";
 import { useLanguage } from "@/lib/usePreferences";
 
-// Fine line icons drawn on a 40-unit grid, in the manner of drawing symbols.
-function MetricGlyph({ icon }: { icon: MetricIcon }) {
-  const common = { fill: "none", stroke: "currentColor", strokeWidth: 1.1, strokeLinecap: "square" as const };
-  return (
-    <svg viewBox="0 0 40 40" className="metric-icon" aria-hidden="true" {...common}>
-      {icon === "area" && (
-        <>
-          <path d="M8 12h24v20H8z" />
-          <path d="M8 6v3M32 6v3M8 7.5h24" />
-          <path d="M35 12h3M35 32h3M36.5 12v20" />
-          <path d="M14 18h12v8H14z" opacity=".55" />
-        </>
-      )}
-      {icon === "years" && (
-        <>
-          <path d="M6 34h28" />
-          <path d="M10 34V20l10-8 10 8v14" />
-          <path d="M16 34v-8h8v8" />
-          <path d="M20 4v4M20 4l4 2-4 2" />
-        </>
-      )}
-      {icon === "projects" && (
-        <>
-          <path d="M6 34h28M10 34V14h9v20M21 34V8h9v26" />
-          <path d="M13 19h3M13 24h3M13 29h3M24 13h3M24 18h3M24 23h3M24 28h3" />
-        </>
-      )}
-      {icon === "units" && (
-        <>
-          <path d="M8 34V10h24v24M4 34h32" />
-          <path d="M8 18h24M8 26h24M16 10v24M24 10v24" opacity=".6" />
-        </>
-      )}
-      {icon === "awards" && (
-        <>
-          <path d="M20 26a9 9 0 1 0 0-18 9 9 0 0 0 0 18z" />
-          <path d="M15 24.5 13 34l7-3 7 3-2-9.5" />
-          <path d="m20 12 1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z" />
-        </>
-      )}
-    </svg>
-  );
-}
-
 const DURATION = 1400;
+
+// The current year: the build year on the server and during hydration, the
+// browser's year afterwards, so "years since founding" never goes stale.
+const noSubscription = () => () => {};
+function useCurrentYear() {
+  return useSyncExternalStore(noSubscription, () => new Date().getFullYear(), () => buildYear);
+}
 
 function useCountUp(target: number, run: boolean) {
   // Starts at the final value, so the number is right without script and for
   // reduced motion. Counts once, from zero, when the section first appears.
   const [value, setValue] = useState(target);
   useEffect(() => {
-    if (!run) return;
+    if (!run) {
+      setValue(target);
+      return;
+    }
     let frame = 0;
     const start = performance.now();
     const tick = (now: number) => {
@@ -72,51 +39,69 @@ function useCountUp(target: number, run: boolean) {
   return value;
 }
 
-function MetricItem({ metric, language, run }: { metric: Metric; language: Language; run: boolean }) {
-  const value = useCountUp(metric.value ?? 0, run);
+type ItemProps = { metric: Metric; index: number; language: Language; run: boolean; currentYear: number };
+
+function MetricItem({ metric, index, language, run, currentYear }: ItemProps) {
+  const placeholder = metric.publication === "placeholder";
+  const target = metric.sinceYear !== undefined ? Math.max(0, currentYear - metric.sinceYear) : metric.value ?? 0;
+  const value = useCountUp(target, run && !placeholder);
   const prefix = resolveText(metric.prefix, language);
   const unit = resolveText(metric.unit, language);
   const label = resolveText(metric.label, language);
   const note = resolveText(metric.note, language);
-  const final = formatNumber(metric.value ?? 0, language);
+  const spoken = placeholder ? undefined : [prefix?.text, formatNumber(target, language), unit?.text, label?.text].filter(Boolean).join(" ");
+
   return (
-    <li className="metric">
-      <MetricGlyph icon={metric.icon} />
+    <li className="metric" data-state={placeholder ? "placeholder" : undefined} style={{ "--i": index } as CSSProperties}>
+      {metric.icon && (
+        <span className="metric-icon">
+          <Image src={metric.icon} alt="" width={512} height={512} sizes="(max-width: 580px) 80px, (max-width: 900px) 96px, 112px" />
+        </span>
+      )}
+      {/* Always present, so every number sits on the same line across the row. */}
+      <span className="metric-prefix" aria-hidden="true">{prefix?.text}</span>
       <p className="metric-figure">
         {/* The final value for assistive technology; the counting digits are decorative. */}
-        <span className="visually-hidden">{[prefix?.text, final, unit?.text, label?.text].filter(Boolean).join(" ")}</span>
-        <span aria-hidden="true">
-          {prefix && <span className="metric-prefix">{prefix.text}</span>}
-          <span className="metric-value">{formatNumber(value, language)}</span>
+        {spoken && <span className="visually-hidden">{spoken}</span>}
+        <span className="metric-figure-row" aria-hidden="true">
+          {placeholder ? (
+            <span className="metric-value metric-pending">—</span>
+          ) : (
+            <span className="metric-value">{formatNumber(value, language)}</span>
+          )}
           {unit && <span className="metric-unit">{unit.text}</span>}
         </span>
       </p>
-      {label && <p className="metric-label" aria-hidden="true">{label.text}</p>}
+      {label && <p className="metric-label" aria-hidden={spoken ? true : undefined}>{label.text}</p>}
       {note && <p className="metric-note">{note.text}</p>}
     </li>
   );
 }
 
+type Reveal = "static" | "waiting" | "shown";
+
 /** BAM in Numbers: the approved metrics only (data/statistics.ts). */
 export function BamStatistics() {
   const { language } = useLanguage();
   const list = useRef<HTMLUListElement>(null);
-  const [run, setRun] = useState(false);
-  const metrics = publishedMetrics.filter((metric) => resolveText(metric.label, language));
+  const currentYear = useCurrentYear();
+  const [reveal, setReveal] = useState<Reveal>("static");
+  const metrics = displayedMetrics.filter((metric) => resolveText(metric.label, language));
   const title = resolveText(statisticsIntro.title, language);
   const kicker = resolveText(statisticsIntro.kicker, language);
 
   useEffect(() => {
     const element = list.current;
     if (!element || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    // Below the fold at load: count when it comes into view. Already visible: leave it.
+    // Below the fold at load: rise and count when it comes into view. Already visible: leave it.
     if (element.getBoundingClientRect().top < window.innerHeight) return;
+    setReveal("waiting");
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) {
-        setRun(true);
+        setReveal("shown");
         observer.disconnect();
       }
-    }, { threshold: 0.35 });
+    }, { threshold: 0.3 });
     observer.observe(element);
     return () => observer.disconnect();
     // The list renders once the language resolves after hydration.
@@ -131,9 +116,9 @@ export function BamStatistics() {
           {kicker && <span className="kicker">{kicker.text}</span>}
           <h2 id="bam-numbers-title" className="section-title">{title.text}</h2>
         </div>
-        <ul ref={list} className="metric-grid" data-count={metrics.length}>
-          {metrics.map((metric) => (
-            <MetricItem key={metric.id} metric={metric} language={language} run={run} />
+        <ul ref={list} className="metric-grid" data-count={metrics.length} data-reveal={reveal}>
+          {metrics.map((metric, index) => (
+            <MetricItem key={metric.id} metric={metric} index={index} language={language} run={reveal === "shown"} currentYear={currentYear} />
           ))}
         </ul>
       </div>
