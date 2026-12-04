@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { isListedIn, isProjectStatus, projectCategories, projects, type CategoryId } from "@/data/projects";
+import { isListedIn, isProjectStatus, matchesCategory, projectCategories, projects, type CategoryId } from "@/data/projects";
 import { useDocumentTitle, useLanguage, useViewMode } from "@/lib/usePreferences";
 import { CategoryFilter, type CategorySelection } from "./CategoryFilter";
 import dynamic from "next/dynamic";
@@ -25,7 +25,7 @@ export function ProjectArchive() {
     () => projects.filter((project) =>
       isListedIn(project, language) &&
       (status === "all" || project.status === status) &&
-      (category === "all" || project.category?.id === category)
+      matchesCategory(project, category)
     ),
     [status, category, language]
   );

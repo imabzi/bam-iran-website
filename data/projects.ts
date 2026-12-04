@@ -335,3 +335,9 @@ export function projectTitle(project: Project, language: Language) {
 export function isListedIn(project: Project, language: Language) {
   return resolveText(project.title, language) !== undefined;
 }
+
+// The category filter, shared by the archive and the homepage Projects section.
+// "All" never hides a project, so a project without a category still lists.
+export function matchesCategory(project: Project, selection: "all" | CategoryId) {
+  return selection === "all" || project.category?.id === selection;
+}

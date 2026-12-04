@@ -142,6 +142,18 @@
 .home-filter .category-filter { gap: clamp(20px, 2.6vw, 36px); }
 .home-filter .category { font-size: calc(var(--fs-label) * var(--label-scale)); padding-block: 12px; margin-bottom: -1px; }
 .home-filter .category.active { border-bottom-width: 2px; }
+/* Second level, under "Completed" only: the archive's category filter, a step
+   quieter than the status tabs (smaller, lighter, a 1px underline). */
+.home-filter.has-subfilter { margin-bottom: 0; }
+.home-subfilter {
+  margin-bottom: clamp(20px, 2.4vw, 32px);
+  padding-block: 6px; /* As the archive's filter rows. */
+  border-bottom: 1px solid var(--line);
+  animation: grid-in var(--duration-slow) var(--ease-out) both;
+}
+.home-subfilter .category-filter { gap: clamp(16px, 2vw, 28px); }
+.home-subfilter .category { color: var(--text-3); }
+.home-subfilter .category:hover, .home-subfilter .category.active { color: var(--text); }
 
 @keyframes grid-in { from { opacity: 0; transform: translateY(8px); } }
 
