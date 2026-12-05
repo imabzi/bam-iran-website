@@ -328,10 +328,79 @@
 .visual-network { color: var(--text-2); }
 .visual-horizon { color: var(--text-3); }
 
+/* History collage: three photographs on a 24-unit grid inside a square.
+   Placements are physical (direction: ltr on the grid); text inside follows
+   the page direction. Edit together with cellShare in HistoryCollage.tsx. */
+.collage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  grid-template-rows: repeat(24, minmax(0, 1fr));
+  gap: 10px;
+  direction: ltr;
+}
+.collage-cell { position: relative; margin: 0; overflow: hidden; border-radius: 2px; background: color-mix(in srgb, var(--line) 45%, transparent); }
+.collage-image { object-fit: cover; }
+.collage-caption, .collage-note { direction: ltr; }
+:root[dir="rtl"] .collage-caption, :root[dir="rtl"] .collage-note { direction: rtl; }
+.collage-caption {
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: 0;
+  max-width: 100%;
+  padding: 5px 10px;
+  background: var(--bg);
+  color: var(--text-2);
+  font-size: calc(11px * var(--label-scale));
+  line-height: 1.5;
+}
+.collage-note {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  font-size: calc(11px * var(--label-scale));
+  line-height: 1.5;
+  color: var(--text-3);
+}
+.collage-count { display: flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; }
+.collage-count-line { width: 20px; height: 1px; background: var(--line-strong); }
+/* A: vertical feature. */
+.collage[data-layout="vertical-feature"][data-variant="left"] .collage-cell-1 { grid-area: 1 / 1 / 25 / 14; }
+.collage[data-layout="vertical-feature"][data-variant="left"] .collage-cell-2 { grid-area: 1 / 14 / 9 / 25; }
+.collage[data-layout="vertical-feature"][data-variant="left"] .collage-cell-3 { grid-area: 14 / 14 / 25 / 25; }
+.collage[data-layout="vertical-feature"][data-variant="left"] .collage-note { grid-area: 9 / 14 / 14 / 25; justify-content: center; }
+.collage[data-layout="vertical-feature"][data-variant="right"] .collage-cell-1 { grid-area: 1 / 12 / 25 / 25; }
+.collage[data-layout="vertical-feature"][data-variant="right"] .collage-cell-2 { grid-area: 1 / 1 / 9 / 12; }
+.collage[data-layout="vertical-feature"][data-variant="right"] .collage-cell-3 { grid-area: 14 / 1 / 25 / 12; }
+.collage[data-layout="vertical-feature"][data-variant="right"] .collage-note { grid-area: 9 / 1 / 14 / 12; justify-content: center; }
+/* B: horizontal feature. */
+.collage[data-layout="horizontal-feature"] .collage-cell-1 { grid-area: 1 / 1 / 15 / 25; }
+.collage[data-layout="horizontal-feature"][data-variant="left"] .collage-cell-2 { grid-area: 15 / 1 / 25 / 11; }
+.collage[data-layout="horizontal-feature"][data-variant="left"] .collage-cell-3 { grid-area: 15 / 11 / 25 / 20; }
+.collage[data-layout="horizontal-feature"][data-variant="left"] .collage-note { grid-area: 15 / 20 / 25 / 25; }
+.collage[data-layout="horizontal-feature"][data-variant="right"] .collage-cell-2 { grid-area: 15 / 15 / 25 / 25; }
+.collage[data-layout="horizontal-feature"][data-variant="right"] .collage-cell-3 { grid-area: 15 / 6 / 25 / 15; }
+.collage[data-layout="horizontal-feature"][data-variant="right"] .collage-note { grid-area: 15 / 1 / 25 / 6; }
+/* C: asymmetric editorial. */
+.collage[data-variant="dominant"] .collage-cell-1 { grid-area: 1 / 1 / 18 / 17; }
+.collage[data-variant="dominant"] .collage-cell-2 { grid-area: 1 / 17 / 12 / 25; }
+.collage[data-variant="dominant"] .collage-cell-3 { grid-area: 18 / 7 / 25 / 25; }
+.collage[data-variant="dominant"] .collage-note { grid-area: 12 / 17 / 18 / 25; }
+.collage[data-variant="panorama"] .collage-cell-1 { grid-area: 1 / 1 / 14 / 19; }
+.collage[data-variant="panorama"] .collage-cell-2 { grid-area: 1 / 19 / 25 / 25; }
+.collage[data-variant="panorama"] .collage-cell-3 { grid-area: 14 / 8 / 25 / 19; }
+.collage[data-variant="panorama"] .collage-note { grid-area: 14 / 1 / 25 / 8; }
+
 /* Home: the scroll story on wide screens. */
 .history-stage { position: relative; }
 .history-steps { margin: 0; padding: 0; list-style: none; }
 .history-step .step-visual { position: relative; aspect-ratio: 16 / 10; margin-top: 24px; background: var(--bg); border: 1px solid var(--line); overflow: hidden; }
+.history-step .step-visual.is-collage { aspect-ratio: 1; max-width: 640px; background: none; border: 0; overflow: visible; }
+.history-step .step-visual.is-collage .collage { gap: 8px; }
 .history-board { display: none; }
 
 @media (min-width: 1024px) {
@@ -361,26 +430,26 @@
     position: sticky;
     top: calc(var(--header-height) + 4vh);
     align-self: start;
-    height: calc(100vh - var(--header-height) - 8vh);
-    min-height: 460px;
-    max-height: 860px;
+    justify-self: end;
+    width: min(100%, max(420px, calc(100vh - var(--header-height) - 8vh - 88px)));
   }
   .board-frame {
     position: relative;
-    height: calc(100% - 88px);
+    aspect-ratio: 1;
     background: var(--bg);
     border: 1px solid var(--line-strong);
     overflow: hidden;
   }
+  /* Slides crossfade with a slight rise; the newest target always wins. */
   .board-layer {
     position: absolute;
     inset: 18px;
     opacity: 0;
-    transform: scale(1.015);
-    transition: opacity .8s var(--ease), transform 1.2s var(--ease-out);
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: opacity .45s var(--ease), transform .45s var(--ease), visibility 0s linear .45s;
   }
-  .board-layer.active { opacity: 1; transform: none; }
-  .board-layer[data-kind="vision"], .board-layer[data-kind="plan"] { inset: 18px; }
+  .board-layer.active { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
   /* Registration marks at the corners of the sheet. */
   .board-mark { position: absolute; z-index: 2; width: 18px; height: 18px; pointer-events: none; }
   .board-mark::before, .board-mark::after { content: ""; position: absolute; background: var(--text-3); }
@@ -390,22 +459,6 @@
   .board-mark-2 { top: 0; right: 0; }
   .board-mark-3 { bottom: 0; left: 0; }
   .board-mark-4 { bottom: 0; right: 0; }
-  .board-counter {
-    position: absolute;
-    z-index: 2;
-    top: 18px;
-    inset-inline-end: 22px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin: 0;
-    padding: 4px 10px;
-    background: var(--bg);
-    font-size: calc(12px * var(--label-scale));
-    color: var(--text-3);
-  }
-  .board-counter-line { width: 20px; height: 1px; background: var(--line-strong); }
-  .board-layer .visual-photo, .board-layer .visual-drawing { inset: 0; }
 
   /* The dimension-line scale under the board. */
   .history-scale { position: relative; height: 88px; padding-top: 28px; }
@@ -444,12 +497,7 @@
   .scale-year { font-size: calc(12px * var(--label-scale)); white-space: nowrap; font-variant-numeric: tabular-nums; }
   .history-scale li[data-state="active"] .scale-year { color: var(--text); }
   .history-scale button:hover .scale-year { color: var(--text); }
-
-  /* Linework draws itself in when its milestone arrives. */
-  .board-layer .draw { stroke-dasharray: 1; stroke-dashoffset: 1; }
-  .board-layer.active .draw { animation: draw-line 1.8s var(--ease-out) .15s forwards; }
 }
-@keyframes draw-line { to { stroke-dashoffset: 0; } }
 
 /* Narrow screens and the About page: a vertical timeline with a fine rule. */
 @media (max-width: 1023.98px) {
@@ -802,7 +850,6 @@
   .hero-statement, .hero-support { animation: none; }
   .hero-scroll-line::after { animation: none; transform: none; }
   .board-layer, .history-step, .history-step .step-year time { transition: none; }
-  .board-layer .draw { stroke-dasharray: none; stroke-dashoffset: 0; animation: none !important; }
   .pillar::after { transition: none; }
   .metric, .metric-icon { transition: none; }
   .metric:hover .metric-icon { transform: none; }

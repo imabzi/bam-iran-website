@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from "re
 import { historyIntro, milestoneKindLabels, milestones, networkLabels, type Milestone } from "@/data/history";
 import { formatNumber, resolveText, type Language, type ResolvedText } from "@/lib/i18n";
 import { useLanguage } from "@/lib/usePreferences";
+import { HistoryCollage } from "./HistoryCollage";
 import { HistoryDrawing } from "./HistoryDrawings";
 
 function yearsOf(milestone: Milestone, language: Language) {
@@ -73,6 +74,7 @@ export function HistoryTimeline({ variant = "home", headingLevel = 2 }: { varian
   const { language, t } = useLanguage();
   const labels = useLabels(language);
   const [active, setActive] = useState(0);
+  const [mounted, setMounted] = useState<ReadonlySet<number>>(() => new Set([0, 1]));
   const stage = useRef<HTMLDivElement>(null);
   const steps = useRef<Array<HTMLLIElement | null>>([]);
   const items = milestones.filter((milestone) => resolveText(milestone.heading, language));
@@ -119,6 +121,13 @@ export function HistoryTimeline({ variant = "home", headingLevel = 2 }: { varian
     // Re-run when the milestones first render (the language resolves after hydration).
   }, [variant, items.length]);
 
+  useEffect(() => {
+    setMounted((current) => {
+      const wanted = [active - 1, active, active + 1].filter((index) => index >= 0 && !current.has(index));
+      return wanted.length ? new Set([...current, ...wanted]) : current;
+    });
+  }, [active]);
+
   const goTo = useCallback((index: number) => {
     const step = steps.current[index];
     if (!step) return;
@@ -162,9 +171,15 @@ export function HistoryTimeline({ variant = "home", headingLevel = 2 }: { varian
           {heading && <StepHeading className="step-heading" lang={langAttr(heading, language)}>{heading.text}</StepHeading>}
           {text && <p className="step-text" lang={langAttr(text, language)}>{text.text}</p>}
         </div>
-        <div className="step-visual" data-kind={milestone.kind}>
-          <MilestoneVisual milestone={milestone} language={language} sizes="(max-width: 1023px) 100vw, 50vw" labels={labels} />
-        </div>
+        {variant === "home" ? (
+          <div className="step-visual is-collage" data-kind={milestone.kind}>
+            <HistoryCollage collage={milestone.collage} language={language} frameWidth={(share) => `(max-width: 1023px) ${Math.ceil(share * 100)}vw, 1px`} />
+          </div>
+        ) : (
+          <div className="step-visual" data-kind={milestone.kind}>
+            <MilestoneVisual milestone={milestone} language={language} sizes="(max-width: 1023px) 100vw, 50vw" labels={labels} />
+          </div>
+        )}
       </>
     );
   };
@@ -213,14 +228,16 @@ export function HistoryTimeline({ variant = "home", headingLevel = 2 }: { varian
               <span className="board-mark board-mark-4" />
               {items.map((milestone, index) => (
                 <div key={milestone.id} className={index === active ? "board-layer active" : "board-layer"} data-kind={milestone.kind}>
-                  <MilestoneVisual milestone={milestone} language={language} sizes="(max-width: 1023px) 1px, 55vw" labels={labels} />
+                  <HistoryCollage
+                    collage={milestone.collage}
+                    language={language}
+                    frameWidth={(share) => `(max-width: 1023px) 1px, ${Math.ceil(share * 50)}vw`}
+                    load={mounted.has(index)}
+                    index={index}
+                    total={items.length}
+                  />
                 </div>
               ))}
-              <p className="board-counter">
-                <span>{formatNumber(active + 1, language, { minimumIntegerDigits: 2 })}</span>
-                <span className="board-counter-line" />
-                <span>{formatNumber(items.length, language, { minimumIntegerDigits: 2 })}</span>
-              </p>
             </div>
             <nav className="history-scale" aria-label={t.timelineLabel}>
               <span className="scale-track" aria-hidden="true">
