@@ -11,9 +11,12 @@ import type { TextValue } from "@/lib/i18n";
 // Persian spellings of the magazine names are transliterations of the English
 // names in the magazine and are to be confirmed by BAM (see `spellingToConfirm`).
 //
-// No original portraits have been supplied: profiles show a neutral portrait
-// placeholder. Do not crop portraits from magazine screenshots; add original
-// files as `portrait` when they arrive.
+// Portraits: original photographs supplied by BAM, in public/team/. The
+// landscape originals are framed 4:5 by CSS (object-fit: cover); `position`
+// keeps each sitter's face, shoulders and hands in frame. A person without
+// `portrait` shows the neutral placeholder. Never crop portraits from
+// magazine screenshots. public/team/farzad-daliri.png belongs to the
+// architects directory (data/architects.ts), not to this roster.
 
 export type Department = "leadership" | "technical" | "project-management" | "architecture" | "operations";
 
@@ -54,6 +57,7 @@ export const people: Person[] = [
     title: { fa: "مدیرعامل", en: "Chief Executive Officer" },
     department: "leadership",
     affiliation: "current",
+    portrait: { src: "/team/mahdi-kavosi.jpg", width: 5259, height: 3507, position: "47% 50%" },
     // From the approved company history (data/history.ts).
     bioShort: { fa: "فعالیت حرفه‌ای خود را در سال ۱۹۹۵ در حوزه ساخت‌وساز، توسعه املاک و سرمایه‌گذاری آغاز کرد؛ مسیری که به شکل‌گیری شرکت بام در سال ۲۰۰۴ در تهران انجامید." },
     featured: true,
@@ -66,6 +70,7 @@ export const people: Person[] = [
     title: { fa: "مدیر فنی و مهندسی", en: "Technical & Engineering Director" },
     department: "technical",
     affiliation: "magazine",
+    portrait: { src: "/team/reza-ariaeinejad.png", width: 3840, height: 2160, position: "49% 50%" },
     featured: true,
     spellingToConfirm: true,
     publication: "published",
@@ -77,6 +82,7 @@ export const people: Person[] = [
     title: { fa: "مدیر پروژه", en: "Project Manager" },
     department: "project-management",
     affiliation: "magazine",
+    portrait: { src: "/team/farzad-fatahnaee.png", width: 3840, height: 2160, position: "56% 50%" },
     spellingToConfirm: true,
     publication: "published",
     source: magazine,
@@ -99,6 +105,7 @@ export const people: Person[] = [
     title: { fa: "معمار ارشد", en: "Senior Architect" },
     department: "architecture",
     affiliation: "magazine",
+    portrait: { src: "/team/mona-gourabzad.png", width: 3840, height: 2160, position: "55% 50%" },
     featured: true,
     spellingToConfirm: true,
     publication: "published",

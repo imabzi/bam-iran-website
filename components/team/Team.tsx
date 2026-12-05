@@ -23,9 +23,11 @@ export function PersonPortrait({ person, sizes, priority = false }: { person: Pe
   const { language, t } = useLanguage();
   const name = resolveText(person.name, language);
   if (person.portrait) {
+    const title = resolveText(person.title, language);
+    const alt = name ? `${t.portraitOf} ${name.text}${title ? t.listSeparator + title.text : ""}` : "";
     return (
       <div className="person-portrait">
-        <Image src={person.portrait.src} alt={name?.text ?? ""} fill sizes={sizes} priority={priority} className="person-image" style={{ objectPosition: person.portrait.position }} />
+        <Image src={person.portrait.src} alt={alt} fill sizes={sizes} priority={priority} className="person-image" style={{ objectPosition: person.portrait.position }} />
       </div>
     );
   }
