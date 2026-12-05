@@ -1,4 +1,5 @@
-import type { AwardIconId } from "@/data/awards";
+import Image from "next/image";
+import type { AwardIconId, AwardImage } from "@/data/awards";
 
 // One icon family for awards, drawn on a 48-unit grid with a single fine
 // stroke. `.award-gilt` marks the one detail per icon that takes the
@@ -73,11 +74,18 @@ export function AwardIcon({ icon }: { icon: AwardIconId }) {
   );
 }
 
-/** The award visual: the supplied photograph when there is one, otherwise the icon. */
-export function AwardVisual({ icon, image, alt }: { icon: AwardIconId; image?: { src: string }; alt?: string }) {
+/** The award visual: the official photograph, shown whole (contain, never cropped) on the page background, or else the icon in its square box. */
+export function AwardVisual({ icon, image, alt }: { icon: AwardIconId; image?: AwardImage; alt?: string }) {
+  if (image) {
+    return (
+      <span className="award-visual award-visual-photo">
+        <Image src={image.src} width={image.width} height={image.height} alt={alt ?? ""} sizes="128px" />
+      </span>
+    );
+  }
   return (
     <span className="award-visual">
-      {image ? <img src={image.src} alt={alt ?? ""} loading="lazy" decoding="async" /> : <AwardIcon icon={icon} />}
+      <AwardIcon icon={icon} />
     </span>
   );
 }

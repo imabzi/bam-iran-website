@@ -20,6 +20,11 @@ function solarYear(value: string | undefined, language: Language) {
   return value && language !== "en" ? formatNumber(Number(value), language, { useGrouping: false }) : undefined;
 }
 
+// Persian description of the photographed object; the award title otherwise.
+function awardAlt(award: Award, language: Language) {
+  return (resolveText(award.image?.alt, language) ?? resolveText(award.title, language))?.text;
+}
+
 function AwardText({ award, language, detailed, headingLevel }: { award: Award; language: Language; detailed: boolean; headingLevel: 3 | 4 }) {
   const { t } = useLanguage();
   const title = resolveText(award.title, language);
@@ -91,7 +96,7 @@ export function AwardsPreview({ headingLevel = 2 }: { headingLevel?: 2 | 3 }) {
                   <span>{year(award.year, language)}</span>
                   {solar && <span className="award-solar">{solar}</span>}
                 </p>
-                <AwardVisual icon={award.icon} image={award.image} />
+                <AwardVisual icon={award.icon} image={award.image} alt={awardAlt(award, language)} />
                 <AwardText award={award} language={language} detailed={false} headingLevel={headingLevel === 2 ? 3 : 4} />
               </li>
             );
@@ -149,7 +154,7 @@ export function AwardsPage() {
                     <ul className="awards-year-list">
                       {group.awards.map((award) => (
                         <li key={award.id} className="award-entry">
-                          <AwardVisual icon={award.icon} image={award.image} />
+                          <AwardVisual icon={award.icon} image={award.image} alt={awardAlt(award, language)} />
                           <AwardText award={award} language={language} detailed headingLevel={3} />
                         </li>
                       ))}

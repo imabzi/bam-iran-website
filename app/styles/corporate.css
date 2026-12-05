@@ -505,6 +505,12 @@
 .award-visual img { width: 100%; height: 100%; object-fit: cover; }
 .award-icon { width: 54%; height: 54%; }
 .award-icon .award-gilt { stroke: var(--bam-gold); }
+/* The award photographs (transparent PNGs of differing proportions): a fixed
+   box keeps the text column aligned; each object is shown whole, standing on
+   the box's lower edge, with no background or frame of its own. */
+.award-visual-photo { display: block; width: clamp(76px, 6.6vw, 96px); height: clamp(92px, 7.8vw, 112px); aspect-ratio: auto; background: none; border: 0; }
+.award-visual-photo img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
+.award-entry .award-visual-photo { width: clamp(84px, 7.6vw, 108px); height: clamp(104px, 9vw, 128px); }
 .award-title { margin: 0; font-size: calc(clamp(17px, 0.9rem + 0.45vw, 22px) * var(--title-scale)); font-weight: var(--weight-heading); line-height: calc(1.4 + var(--leading-add) / 2); }
 .award-meta { margin: 6px 0 0; font-size: var(--fs-meta); color: var(--accent-text); }
 .award-description { margin: 8px 0 0; color: var(--text-2); }
@@ -785,6 +791,8 @@
   .team-grid .person-portrait { max-width: 360px; }
   .award-row { grid-template-columns: auto minmax(0, 1fr); }
   .award-row-year { grid-column: 1 / -1; }
+  .award-visual-photo { width: 68px; height: 84px; }
+  .award-entry .award-visual-photo { width: 72px; height: 92px; }
   .award-details div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .map-list-groups { grid-template-columns: minmax(0, 1fr); }
   .map-canvas { height: 68vh; }

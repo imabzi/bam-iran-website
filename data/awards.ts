@@ -8,9 +8,10 @@ import type { TextValue } from "@/lib/i18n";
 // or places that have not been supplied; the two 1395 descriptions come from
 // the official Awards page.
 //
-// Images: no award photography has been supplied yet, so each award shows an
-// icon from components/awards/AwardIcon.tsx. Add `image` (the trophy or
-// ceremony photograph) or `certificate` and the page shows it instead.
+// Images: the official award photographs (transparent PNGs) in
+// public/icons/Awards/, each matched to its record by the text engraved on it.
+// An award without `image` falls back to its icon from
+// components/awards/AwardIcon.tsx.
 
 export type AwardIconId = "trophy" | "medal" | "laurel" | "certificate" | "architecture" | "recognition" | "innovation" | "crown";
 
@@ -40,6 +41,10 @@ export type Award = {
   source: string;
 };
 
+function photo(file: string, width: number, height: number, fa: string): AwardImage {
+  return { src: `/icons/Awards/${file}.png`, width, height, alt: { fa } };
+}
+
 const magazine = "BAMX Horizon magazine; bamgroup.ir/گروه-بام/ (Solar Hijri year and Persian name)";
 
 // The 1395 summit, from the official Awards page (bamgroup.ir/جوایز/, migrated
@@ -55,6 +60,7 @@ export const awards: Award[] = [
     title: { fa: "توسعه‌دهنده برتر در پروژه‌های انبوه مسکونی", en: "National Developer of the Year — Premier Mass-Scale Housing" },
     officialFa: "تندیس بهترین انبوه ساز کشور",
     icon: "trophy",
+    image: photo("award-2010-national-developer", 320, 418, "لوح تقدیر نخستین جشنواره برترین‌های صنعت ساختمان (PRED)"),
     publication: "published",
     source: magazine,
   },
@@ -66,6 +72,7 @@ export const awards: Award[] = [
     title: { fa: "جایزه ملی پیشگامی در ساخت‌وساز و معماری مدرن", en: "National Award for Pioneer in Modern Construction & Architecture" },
     officialFa: "جایزه بهترین مدرن ساز کشور (PRED)",
     icon: "architecture",
+    image: photo("award-2011-modern-construction", 318, 418, "تندیس دومین جشنواره برترین‌های صنعت ساختمان (PRED)"),
     publication: "published",
     source: magazine,
   },
@@ -77,6 +84,7 @@ export const awards: Award[] = [
     title: { fa: "تقدیر در جمع چهره‌های شاخص صنعت ساختمان", en: "Hall of Fame Laureate — Icons of the Construction Industry" },
     officialFa: "تندیس افتخار همایش نام آوران عرصه ساخت و ساز",
     icon: "laurel",
+    image: photo("award-2011-hall-of-fame", 179, 397, "تندیس همایش نام‌آوران عرصه ساخت و ساز"),
     publication: "published",
     source: magazine,
   },
@@ -89,6 +97,7 @@ export const awards: Award[] = [
     officialFa: "جایزه بین المللی کیفیت BID لندن، انگلستان",
     place: { fa: "لندن، بریتانیا", en: "London, UK" },
     icon: "crown",
+    image: photo("award-2012-bid-quality-crown", 248, 418, "تندیس تاج کیفیت BID، لندن"),
     featured: true,
     publication: "published",
     source: magazine,
@@ -102,6 +111,7 @@ export const awards: Award[] = [
     officialFa: "جایزه بین المللی کیفیت و اعتبار کسب و کار otherway رم، ایتالیا",
     place: { fa: "رم، ایتالیا", en: "Rome, Italy" },
     icon: "medal",
+    image: photo("award-2013-business-excellence", 114, 418, "تندیس طلایی کیفیت و اعتبار کسب‌وکار، رم"),
     featured: true,
     publication: "published",
     source: magazine,
@@ -114,6 +124,7 @@ export const awards: Award[] = [
     title: { fa: "جایزه ملی رهبری برجسته در توسعه و زیرساخت", en: "Distinguished National Leadership Award in Development & Infrastructure" },
     officialFa: "تندیس مدیر برگزیده جهادی عرصه سازندگی در حوزه مدیریت سازندگی ساختمان های لوکس و مدرن کشور",
     icon: "recognition",
+    image: photo("award-2015-national-leadership", 353, 418, "لوح مدیر برگزیده جهادی عرصه سازندگی کشور"),
     publication: "published",
     source: magazine,
   },
@@ -125,6 +136,7 @@ export const awards: Award[] = [
     title: { fa: "تقدیر ملی در حوزه توسعه و زیرساخت", en: "National Champion — Iran’s Premier Development and Infrastructure Center" },
     officialFa: "برترین مرکز عرصه سازندگی کشور",
     icon: "certificate",
+    image: photo("award-2015-national-champion", 324, 420, "تندیس برترین مرکز عرصه سازندگی کشور"),
     publication: "published",
     source: magazine,
   },
@@ -137,6 +149,7 @@ export const awards: Award[] = [
     officialFa: "نشان عالی نوآوری در طراحی، معماری و اجرای پروژه های ساختمانی",
     description: { fa: `${summit1395} در این اجلاس، جناب آقای دکتر کاوسی، مدیر عامل گروه توسعه مهندسی بام، نشان عالی نوآوری در طراحی، معماری و اجرا پروژه های ساختمانی را دریافت نمودند.` },
     icon: "innovation",
+    image: photo("award-2016-architectural-excellence", 314, 397, "لوح نشان عالی نوآوری در طراحی، معماری و اجرای پروژه‌های ساختمانی"),
     featured: true,
     publication: "published",
     source: magazine,
@@ -150,6 +163,7 @@ export const awards: Award[] = [
     officialFa: "نشان برگزیده ویژه ابر پیمانکار تخصصی در صنعت ساختمان و انبوه سازی",
     description: { fa: `${summit1395} شرکت توسعه مهندسی بام در این اجلاس نشان ویژه ابر پیمانکار تخصصی در صنعت ساختمان و انبوه سازی را دریافت نمود.` },
     icon: "medal",
+    image: photo("award-2016-elite-contractor", 253, 418, "تندیس نشان ویژه ابر پیمانکار تخصصی در صنعت ساختمان و انبوه‌سازی"),
     publication: "published",
     source: magazine,
   },
